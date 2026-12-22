@@ -1,0 +1,12 @@
+﻿id,vendor,claim,claim_type,metric_declared,public_params,public_data,public_artifact,third_party,evidence,source,date,notes
+S-01,TSMC,CoWoS 5.5 reticle 2026 完成认证,claim,1,1,0,0,0,E1,TSMC 2025 年报 Ch.5,2026-04,年报数字；认证口径（谁认证/测什么）未公开
+S-02,TSMC,CoWoS 9.5 reticle good progress,claim,0,0,0,0,0,E1,TSMC 2025 年报,2026-04,无数字无口径 -> E0
+S-03,ASML × Mistral,AI 优化光刻（战略合作）,effect,0,0,0,0,0,E1,ASML Annual Report 2025,2025,效果主张无公开评测工件
+S-04,ASML,High NA EUV 共出货 8 台、6 台客户运行,claim,1,1,0,0,0,E1,ASML 2026 股东大会演示,2026-04,出货/运行为可核计数；无原始交付记录
+S-05,ASML,0.55 NA 成熟度超 0.33 NA 同期水平,effect,0,0,0,0,0,E1,ASML 年报 2025,2026-04,「成熟度」无口径 -> E0
+S-06,北方华创,12" ICP 刻蚀关键尺寸均匀性控制在 1 个硅原子直径内,claim,0,1,0,0,0,E1,北方华创官方发布 N-08-04,2026-05-20,统计口径缺失（1σ/range/哪段 CD）-> E0
+S-07,北方华创,刻蚀/薄膜覆盖 7/14nm,claim,0,0,0,0,0,E0,未找到,2026-12-16,无独立验证 -> E0
+S-08,行业,国产替代率在先进制程 > 30%,claim,0,0,0,0,0,E0,行业报告未统一口径,2026-12-16,口径缺失（分母是设备台数/金额/工序？）-> E0
+S-09,行业,AI × EDA 在先进封装设计可量化收益,effect,0,0,0,0,0,E0,brief 缺口 G1,2026-12-16,效果主张无任何公开工件
+S-10,政策,国产设备受限 14nm 以下（美/荷/日出口管制）,claim,1,1,1,0,0,E2,出口管制公开文件 + 中国经济网 2026,2026-04-14,政策文本公开可核（R2）
+S-11,合成对照,负对照：工件齐备条目（代码+数据+步骤）,neg_control,1,1,1,1,0,E4,本仓 tools/claim_repro_audit.py,2026-12-22,J1 负对照构造体：必须评 R3，否则审计器 REFUTED
