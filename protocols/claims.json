@@ -1,7 +1,7 @@
 {
   "repo": "semi-equip-audit",
   "protocols_version": "v0.4.2",
-  "note": "候选为预注册主判据（薄膜均匀性 ±5% 内）与外协五件套标签，C-S2 状态 EXTERNAL_NOT_RUN，尚无结果。",
+  "note": "本仓带数字的候选分三类：预注册判据（薄膜均匀性差 ±5% 内）、外协五件套标签（C-S2，EXTERNAL_NOT_RUN）、以及 docs/RESULTS.md 的判定与分级分布（J1–J4 全 PASS；11 条宣称按 R0–R3 分级）。第三类是本仓核心结论，但属于分级分布形态：不满足 stat_test（无组间检验与 n_per_group）、quant_claim（非单值±容差）、agent_eval（无 k 次重复试验）任何一种的字段语义，强行登记只会逼出无意义的字段。因此 0 claim 是有意为之，理由是不匹配形态，不是没有结论。另记待作者核对：RESULTS.md 第 2 节 R0 标 ×5 但列出 6 个编号（S-02/03/05/07/08/09），按标注合计 5+3+1+1=10 与标题「阶梯分布（11 条）」不一致；若按列出的编号计，R0 应为 ×6、合计 11。",
   "claims": [],
-  "zero_claim_reason": "empty by evidence, not by omission — 见 note 与 external/PREREGISTRATION.md"
+  "zero_claim_reason": "empty by design, not by omission — 有结论（J1–J4 判定与 11 条分级分布），但分级分布形态在六个协议里没有对应 kind；分级表计数矛盾待作者核对；见 note"
 }
