@@ -2,6 +2,82 @@
   "repo": "semi-equip-audit",
   "protocols_version": "v0.4.2",
   "note": "本仓带数字的候选分三类：预注册判据（薄膜均匀性差 ±5% 内）、外协五件套标签（C-S2，EXTERNAL_NOT_RUN）、以及 docs/RESULTS.md 的判定与分级分布（J1–J4 全 PASS；11 条宣称按 R0–R3 分级）。第三类是本仓核心结论，但属于分级分布形态：不满足 stat_test（无组间检验与 n_per_group）、quant_claim（非单值±容差）、agent_eval（无 k 次重复试验）任何一种的字段语义，强行登记只会逼出无意义的字段。因此 0 claim 是有意为之，理由是不匹配形态，不是没有结论。另记待作者核对：RESULTS.md 第 2 节 R0 标 ×5 但列出 6 个编号（S-02/03/05/07/08/09），按标注合计 5+3+1+1=10 与标题「阶梯分布（11 条）」不一致；若按列出的编号计，R0 应为 ×6、合计 11。 补充：ledger/claims.csv 是对象主张台账（S-01–S-11，含 E0–E2 证据分级），不是本仓审计结论；其中 8 台出货/6 台运行（S-04，E1）、>30% 替代率（S-08，E0）等数字的审计产出是 R0–R3 分级本身，已在第三类结论中体现，故不单独登记为 claim。",
-  "claims": [],
-  "zero_claim_reason": "empty by design, not by omission — 有结论（J1–J4 判定与 11 条分级分布），但分级分布形态在六个协议里没有对应 kind；ledger/claims.csv 的 S-01–S-11（含「High NA EUV 共出货 8 台、6 台客户运行」「先进制程国产替代率 >30%」）是被审计对象的主张及其 E0–E2 证据分级，属审计输入而非本仓结论，按「输入不是结论」不登记；分级表计数矛盾待作者核对；见 note"
+  "claims": [
+    {
+      "id": "graded-distribution-r0-r3",
+      "kind": "general",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "note": "docs/RESULTS.md 第 2 节「阶梯分布（11 条）」的 R0–R3 分级表，按行照录，不做任何数字改动。这张表是分级分布形态：不是单值加减容差，没有组间检验，也没有 k 次重复试验，因此只能由 kind=general 承载，并由 distribution 做纯算术核对。",
+      "distribution": {
+        "denominator": 11,
+        "denominator_source": "docs/RESULTS.md 第 14 行「## 2. 阶梯分布（11 条）」",
+        "universe": [
+          "S-01",
+          "S-02",
+          "S-03",
+          "S-04",
+          "S-05",
+          "S-06",
+          "S-07",
+          "S-08",
+          "S-09",
+          "S-10",
+          "S-11"
+        ],
+        "universe_source": "docs/RESULTS.md 第 18-21 行四个级别列出的编号并集恰为 S-01 到 S-11（11 个，无重复）",
+        "levels": [
+          {
+            "level": "R0",
+            "count": 5,
+            "ids": [
+              "S-02",
+              "S-03",
+              "S-05",
+              "S-07",
+              "S-08",
+              "S-09"
+            ],
+            "source_line": 18
+          },
+          {
+            "level": "R1",
+            "count": 3,
+            "ids": [
+              "S-01",
+              "S-04",
+              "S-06"
+            ],
+            "source_line": 19
+          },
+          {
+            "level": "R2",
+            "count": 1,
+            "ids": [
+              "S-10"
+            ],
+            "source_line": 20
+          },
+          {
+            "level": "R3",
+            "count": 1,
+            "ids": [
+              "S-11"
+            ],
+            "source_line": 21
+          }
+        ],
+        "known_inconsistency": {
+          "reason": "原文第 18 行写「R0 x5」但同一格列出 6 个编号（S-02/03/05/07/08/09），且文字自称「中的 6 条」；按标注合计 5+3+1+1=10 与标题 11 条不符，按列出编号合计 6+3+1+1=11 与标题一致。矛盾唯一来源是 R0 的 x5，其余三个级别与全集自洽。",
+          "since": "2026-12-26",
+          "expects": [
+            "D1",
+            "D2"
+          ],
+          "owner_action": "请作者确认 R0 是 5 条还是 6 条；若为 6 条，把「R0 x5」改为「R0 x6」即可全部自洽。本仓不改被审计对象的原文数字。"
+        }
+      }
+    }
+  ],
+  "zero_claim_reason": "曾经为空，现为 1 条且不是统计结论：graded-distribution-r0-r3 是 kind=general 的结构性条目，只承载 docs/RESULTS.md 第 2 节的分级分布表，由 distribution 做 D1 到 D6 纯算术核对。J1 到 J4 四条判据（PASS/FAIL）在六个协议里仍无对应 kind；ledger/claims.csv 的 S-01 到 S-11（含「High NA EUV 共出货 8 台、6 台客户运行」「先进制程国产替代率 >30%」）仍是被审计对象的主张及其 E0 到 E2 证据分级，属审计输入而非本仓结论，按「输入不是结论」不登记。R0 计数矛盾见该条 known_inconsistency。"
 }
