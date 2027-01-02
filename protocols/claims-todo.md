@@ -1,7 +1,11 @@
 # claims 待登记清单（自动扫描，非结论）
 
-本文件由 `frontier-watch/tools/claim_scan.py` 生成。
+本文件由 `frontier-watch/tools/claim_scan.py` **v0.8.3** 生成，扫描日 2027-01-02。
+本次参数：`max_files=14, max_tables=20, schema=on`
 **它不是结论，也不判定真伪**——只是把带数字的表述摆出来，让作者决定哪些要登记。
+
+> 版本行的用途：扫描规则变更会改变候选集合（v0.8.2 补量级信号时 13 仓 131 → 160）。
+> 清单若由旧版生成，它列出的候选就不完整，而**未列出的数字无法被审阅**。
 
 ## 为什么要有这一步
 
@@ -12,8 +16,8 @@
 
 ## 扫描范围
 
-本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 10 条量化表述候选
-（Markdown 9 条，台账 1 条）。
+本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 12 条量化表述候选
+（Markdown 10 条，台账 2 条）。
 
 台账也算候选，是因为**宣称为不因换了文件格式就不算宣称**。把数字写进 `ledger/*.csv`
 或 `registry/*.json` 不会让它消失，只会让只扫 Markdown 的工具漏掉它。
@@ -28,7 +32,9 @@
 | `docs/RESULTS.md:33` | Markdown | stat_test | pct | 薄膜均匀性 ±5% 对比 + 零部件 10000h 可靠性，外协五件套已冻结于 `external/`。 |
 | `docs/审计方法.md:11` | Markdown | stat_test | pct | \| C-S2 实验室实测 \| 薄膜均匀性对比（±5%）+ 零部件 10000h 可靠性 \| **EXTERNAL_NOT_RUN**（机时门，走外协） \| |
 | `docs/审计方法.md:36` | Markdown | stat_test | pct | - **J1** 薄膜均匀性：国产 vs Applied Materials 同类型差 **±5%** 内 = 可复现 E2（立项书原判据） |
+| `external/PREREGISTRATION.md:15` | Markdown | stat_test | magnitude | - 设备：国产薄膜设备 1 台 + AMAT 同类型 1 台（或同厂对照机时） |
 | `external/PREREGISTRATION.md:23` | Markdown | stat_test | pct | \| **J1 主判据** \| 薄膜均匀性差 **±5%** 内（1σ 与 range 各自对比）= 可复现 E2 \| 立项书原判据 \| |
+| `ledger/claims.csv:5` | 台账 | stat_test | magnitude | High NA EUV 共出货 8 台、6 台客户运行 |
 | `ledger/claims.csv:9` | 台账 | stat_test | pct | 国产替代率在先进制程 > 30% |
 
 
@@ -69,5 +75,5 @@
 
 ## 当前状态
 
-10 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
+12 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
 
